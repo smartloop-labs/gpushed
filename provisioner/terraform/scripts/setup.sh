@@ -2,7 +2,7 @@
 set -e
 
 # Box setup: NVIDIA driver + CUDA toolkit, plus the everyday toolchain
-# (build tools, Python 3.11, Node.js LTS, Rust) so users can start right away.
+# (build tools, Homebrew, Python 3.11, Node.js LTS, Rust) so users can start right away.
 # Normally baked into the gpushed-cuda image by image/build.sh, so a new box
 # skips it; it only runs at boot on a box created from stock Ubuntu.
 # A TPU box (/etc/gpushed/tpu, written by startup-wrapper.sh) boots Canonical's
@@ -138,6 +138,34 @@ apt_install build-essential git git-lfs cmake ninja-build pkg-config \
 # `cargo build` of such apps works without an apt-get first.
 apt_install clang libclang-dev libfontconfig1-dev
 
+# Homebrew on Linux (brew), in its standard prefix /home/linuxbrew/.linuxbrew,
+# installed from a checkout of Homebrew/brew (the installer refuses root).
+# The box user only exists once a box boots, so the first login shell hands
+# the prefix to them (they have passwordless sudo): brew then runs as its owner.
+echo "Installing Homebrew..."
+apt_install file procps
+id linuxbrew >/dev/null 2>&1 || useradd --system --create-home --home-dir /home/linuxbrew --shell /bin/bash linuxbrew
+mkdir -p /home/linuxbrew/.linuxbrew/bin
+[ -d /home/linuxbrew/.linuxbrew/Homebrew/.git ] || git clone -q --depth=1 https://github.com/Homebrew/brew /home/linuxbrew/.linuxbrew/Homebrew
+ln -sf ../Homebrew/bin/brew /home/linuxbrew/.linuxbrew/bin/brew
+chown -R linuxbrew:linuxbrew /home/linuxbrew
+chmod 755 /home/linuxbrew
+(cd /home/linuxbrew && sudo -u linuxbrew -H env HOMEBREW_NO_ANALYTICS=1 /home/linuxbrew/.linuxbrew/bin/brew update --force --quiet)
+rm -rf /home/linuxbrew/.cache
+cat > /etc/profile.d/brew.sh << 'BREWEOF'
+if [ -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
+  if [ "$(id -u)" -ne 0 ] && [ ! -O /home/linuxbrew/.linuxbrew ] && sudo -n true 2>/dev/null; then
+    sudo -n chown -R "$(id -un)" /home/linuxbrew/.linuxbrew 2>/dev/null
+  fi
+  export HOMEBREW_NO_ANALYTICS=1
+  eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+fi
+BREWEOF
+chmod 644 /etc/profile.d/brew.sh
+# Non-login shells (VS Code terminals, `gpushed ssh <cmd>`) read /etc/bash.bashrc.
+grep -q 'profile.d/brew.sh' /etc/bash.bashrc 2>/dev/null \
+  || sed -i '1i [ -r /etc/profile.d/brew.sh ] \&\& . /etc/profile.d/brew.sh # gpushed' /etc/bash.bashrc
+
 # Python 3.11 (deadsnakes) alongside the system python3 (3.10, which Ubuntu's
 # own tools need). `python` and `pip` mean 3.11; uv is there for fast venvs.
 echo "Installing Python 3.11..."
@@ -175,7 +203,7 @@ chmod +x /etc/profile.d/rust.sh
 if [ "$TPU" = 1 ]; then
   echo "Installed: $(python --version), node $(node --version), $(rustc --version); TPU box, no CUDA"
 else
-  echo "Installed: $(python --version), node $(node --version), $(rustc --version), $(/usr/local/cuda/bin/nvcc --version | tail -1)"
+  echo "Installed: $(python --version), node $(node --version), $(rustc --version), $(cd /home/linuxbrew && sudo -u linuxbrew -H /home/linuxbrew/.linuxbrew/bin/brew --version | head -1), $(/usr/local/cuda/bin/nvcc --version | tail -1)"
 fi
 apt-get clean
 
