@@ -37,3 +37,6 @@ box_ssh_key.pub
 .env
 .env.*
 !.env.example
+
+# macOS
+.DS_Store
