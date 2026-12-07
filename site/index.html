@@ -45,7 +45,7 @@
       "url": "https://gpushed.dev/",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "macOS, Linux",
-      "description": "A command-line tool for macOS and Linux that gives you a dedicated NVIDIA GPU in the cloud (H100, A100, L4 or Tesla T4) with the driver, CUDA 12.6, Python, Node.js and Rust preinstalled. Prepaid and billed per second.",
+      "description": "A command-line tool for macOS and Linux that gives you a dedicated NVIDIA GPU in the cloud (H100, A100, L4 or Tesla T4) with the driver, CUDA 12.6, Python, Node.js, Rust and Homebrew preinstalled. Prepaid and billed per second.",
       "publisher": { "@id": "https://smartloop.ai/#org" },
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
       "downloadUrl": "https://gpushed.dev/install.sh",
@@ -67,7 +67,7 @@
         { "@type": "Question", "name": "Can I use Jupyter or VS Code with the GPU?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Connect with plain SSH using the key gpushed keeps in ~/.gpushed/state, and forward a port for Jupyter, or point VS Code Remote-SSH at the box." } },
         { "@type": "Question", "name": "Can I git clone private repos on the GPU box?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. gpushed ssh forwards your SSH agent, so git clone and git pull over SSH on the box use the keys on your laptop, and GitHub is already trusted there. Your keys never leave your machine; load one with ssh-add first." } },
         { "@type": "Question", "name": "How is gpushed billed?", "acceptedAnswer": { "@type": "Answer", "text": "Per second, from a prepaid balance (top up from $10 with Stripe), from the moment the box exists until it is deleted. A stopped box costs only its disk, about $0.03/hour, and is deleted after 6 hours stopped. If your balance runs out, the box is stopped, so you are never billed more than you put in." } },
-        { "@type": "Question", "name": "What's installed on the GPU box?", "acceptedAnswer": { "@type": "Answer", "text": "Ubuntu 22.04 with the NVIDIA driver and CUDA Toolkit 12.6, plus Python 3.11 (pip and uv), Node.js 24 LTS, Rust, git and build tools, with full root access." } },
+        { "@type": "Question", "name": "What's installed on the GPU box?", "acceptedAnswer": { "@type": "Answer", "text": "Ubuntu 22.04 with the NVIDIA driver and CUDA Toolkit 12.6, plus Python 3.11 (pip and uv), Node.js 24 LTS, Rust, Homebrew, git and build tools, with full root access." } },
         { "@type": "Question", "name": "What is a Spot box?", "acceptedAnswer": { "@type": "Answer", "text": "Boxes are Spot VMs by default: about 40% cheaper, but Google may take the GPU back at any time with 30 seconds' notice. The box is then stopped with its disk and files kept, you get an email, and gpushed start resumes it. For work that mustn't be interrupted, pick an on-demand plan, e.g. gpushed up l4-ondemand." } },
         { "@type": "Question", "name": "Where does gpushed run?", "acceptedAnswer": { "@type": "Answer", "text": "On Google Cloud, in the region nearest you: Iowa, South Carolina or Oregon in the US, the Netherlands, or Singapore. If a region is out of GPUs, gpushed tries the next nearest one automatically." } }
       ]
@@ -496,6 +496,7 @@ gtag('config', 'G-C7R95LE3BE');
         <li>Python 3.11</li>
         <li>Node.js 24</li>
         <li>Rust</li>
+        <li>Homebrew</li>
         <li>git &amp; build tools</li>
       </ul>
       <div class="install">
@@ -637,7 +638,7 @@ name, memory.total [MiB]
         </div>
         <div class="step">
           <h3>Get a GPU</h3>
-          <p>Pick a plan. Your box boots with CUDA, Python, Node.js and Rust preinstalled, so you SSH in and start.</p>
+          <p>Pick a plan. Your box boots with CUDA, Python, Node.js, Rust and Homebrew preinstalled, so you SSH in and start.</p>
           <code>gsh up</code>
         </div>
       </div>
@@ -677,7 +678,7 @@ name, memory.total [MiB]
         <div class="feature">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
           <h3>CUDA and your tools, ready</h3>
-          <p>Boots from a prebuilt image with the NVIDIA driver, CUDA 12.6, Python 3.11, Node.js and Rust already installed. Ready in minutes.</p>
+          <p>Boots from a prebuilt image with the NVIDIA driver, CUDA 12.6, Python 3.11, Node.js, Rust and Homebrew already installed. Ready in minutes.</p>
         </div>
         <div class="feature">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -782,7 +783,7 @@ name, memory.total [MiB]
           </details>
           <details>
             <summary>What's on the box?</summary>
-            <p>Ubuntu 22.04 with the NVIDIA driver and CUDA Toolkit 12.6, plus Python 3.11 (pip and uv), Node.js 24 LTS, Rust, git and build tools. <code>pip install torch</code> and go, with full root access for anything else.</p>
+            <p>Ubuntu 22.04 with the NVIDIA driver and CUDA Toolkit 12.6, plus Python 3.11 (pip and uv), Node.js 24 LTS, Rust, Homebrew, git and build tools. <code>pip install torch</code> or <code>brew install</code> and go, with full root access for anything else.</p>
           </details>
         </div>
         <div>
