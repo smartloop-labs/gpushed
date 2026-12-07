@@ -148,6 +148,7 @@ in `gpushed status`; it changes after a stop/start).
 ## What you get
 
 - An Ubuntu 22.04 VM with the NVIDIA server driver and CUDA Toolkit 12.6
+  (`CUDA_HOME=/usr/local/cuda`, `nvcc` on PATH in every shell, `gpushed ssh <cmd>` included)
 - The everyday toolchain, preinstalled: Python 3.11 (`python`, `pip`, `uv`;
   the system `python3` stays 3.10), Node.js 24 LTS with npm, Rust stable
   (`rustup`, `cargo`), Homebrew (`brew`), and `build-essential`, `git`, `cmake`, `clang` with

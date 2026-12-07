@@ -117,11 +117,18 @@ dpkg -i /tmp/cuda-keyring.deb
 apt_retry update -y
 apt_install cuda-toolkit-12-6
 
+# CUDA_HOME for every SSH session (pam_env), and nvcc on PATH in login and
+# non-login shells alike (VS Code terminals, `gpushed ssh <cmd>`), so CMake
+# and cargo builds (llama.cpp, flash-attn, torch extensions) find the toolkit.
+grep -q '^CUDA_HOME=' /etc/environment || echo 'CUDA_HOME=/usr/local/cuda' >> /etc/environment
 cat > /etc/profile.d/cuda.sh << 'CUDAEOF'
-export PATH=/usr/local/cuda/bin:$PATH
-export LD_LIBRARY_PATH=/usr/local/cuda/lib64:$LD_LIBRARY_PATH
+export CUDA_HOME=/usr/local/cuda
+case ":$PATH:" in *:/usr/local/cuda/bin:*) ;; *) export PATH=/usr/local/cuda/bin:$PATH ;; esac
+case ":$LD_LIBRARY_PATH:" in *:/usr/local/cuda/lib64:*) ;; *) export LD_LIBRARY_PATH=/usr/local/cuda/lib64$${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH} ;; esac
 CUDAEOF
-chmod +x /etc/profile.d/cuda.sh
+chmod 644 /etc/profile.d/cuda.sh
+grep -q 'profile.d/cuda.sh' /etc/bash.bashrc 2>/dev/null \
+  || sed -i '1i [ -r /etc/profile.d/cuda.sh ] \&\& . /etc/profile.d/cuda.sh # gpushed' /etc/bash.bashrc
 fi # TPU = 0
 
 # ---------------------------------------------------------------- dev tools
