@@ -151,7 +151,7 @@ in `gpushed status`; it changes after a stop/start).
 - The everyday toolchain, preinstalled: Python 3.11 (`python`, `pip`, `uv`;
   the system `python3` stays 3.10), Node.js 24 LTS with npm, Rust stable
   (`rustup`, `cargo`), and `build-essential`, `git`, `cmake`, `clang` with
-  `libclang-dev` (for Rust bindgen), `tmux`, `htop` and `jq`. You have root
+  `libclang-dev` (for Rust bindgen), `libfontconfig1-dev`, `tmux`, `htop` and `jq`. You have root
   to add anything else (run `sudo apt-get update` first: the image ships
   without apt's package lists)
 - A Starship prompt in its default style, in Omarchy's Osaka Jade colors,
