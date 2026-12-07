@@ -150,8 +150,10 @@ in `gpushed status`; it changes after a stop/start).
 - An Ubuntu 22.04 VM with the NVIDIA server driver and CUDA Toolkit 12.6
 - The everyday toolchain, preinstalled: Python 3.11 (`python`, `pip`, `uv`;
   the system `python3` stays 3.10), Node.js 24 LTS with npm, Rust stable
-  (`rustup`, `cargo`), and `build-essential`, `git`, `cmake`, `tmux`, `htop`
-  and `jq`. You have root to add anything else
+  (`rustup`, `cargo`), and `build-essential`, `git`, `cmake`, `clang` with
+  `libclang-dev` (for Rust bindgen), `tmux`, `htop` and `jq`. You have root
+  to add anything else (run `sudo apt-get update` first: the image ships
+  without apt's package lists)
 - A Starship prompt in its default style, in Omarchy's Osaka Jade colors,
   with the box's GPU (`~/project on  main [?] on ☁️  L4`, then `❯`), and
   a GPU Shed login banner. The branch symbol needs a Powerline or

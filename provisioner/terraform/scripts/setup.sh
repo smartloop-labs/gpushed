@@ -133,6 +133,9 @@ apt_install libfontconfig1 libvulkan1 libgomp1
 echo "Installing build tools..."
 apt_install build-essential git git-lfs cmake ninja-build pkg-config \
   unzip zip jq htop tmux tree rsync
+# clang + libclang for Rust crates that run bindgen (llama-cpp-sys-2 and other
+# llama.cpp / C bindings), so `cargo build` works without an apt-get first.
+apt_install clang libclang-dev
 
 # Python 3.11 (deadsnakes) alongside the system python3 (3.10, which Ubuntu's
 # own tools need). `python` and `pip` mean 3.11; uv is there for fast venvs.

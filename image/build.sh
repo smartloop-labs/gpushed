@@ -123,7 +123,7 @@ echo "… saving image $NAME"
   --family "$FAMILY" \
   --guest-os-features UEFI_COMPATIBLE,GVNIC,VIRTIO_SCSI_MULTIQUEUE \
   --labels gpushed=image \
-  --description "gpushed box image: Ubuntu 22.04, NVIDIA driver 535, CUDA 12.6, Python 3.11, Node.js 24, Rust. Built from $REV." >/dev/null
+  --description "gpushed box image: Ubuntu 22.04, NVIDIA driver 535, CUDA 12.6, Python 3.11, Node.js 24, Rust, clang. Built from $REV." >/dev/null
 
 # Keep the newest $KEEP images; boxes already created from older ones are unaffected.
 "${GC[@]}" compute images list --no-standard-images --filter="family=$FAMILY" \
