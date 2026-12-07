@@ -145,6 +145,20 @@ apt_install build-essential git git-lfs cmake ninja-build pkg-config \
 # `cargo build` of such apps works without an apt-get first.
 apt_install clang libclang-dev libfontconfig1-dev
 
+# Terminal descriptions for the terminals people SSH in from (kitty,
+# alacritty, tmux-256color, ...), so `watch`, `htop`, `less` and vim open in
+# them. A terminal still unknown here (Ghostty, WezTerm, foot) falls back to
+# xterm-256color instead of "Error opening terminal".
+apt_install kitty-terminfo ncurses-term
+cat > /etc/profile.d/term.sh << 'TERMEOF'
+if [ -n "$TERM" ] && ! infocmp "$TERM" >/dev/null 2>&1; then
+  export TERM=xterm-256color
+fi
+TERMEOF
+chmod 644 /etc/profile.d/term.sh
+grep -q 'profile.d/term.sh' /etc/bash.bashrc 2>/dev/null \
+  || sed -i '1i [ -r /etc/profile.d/term.sh ] \&\& . /etc/profile.d/term.sh # gpushed' /etc/bash.bashrc
+
 # Homebrew on Linux (brew), in its standard prefix /home/linuxbrew/.linuxbrew,
 # installed from a checkout of Homebrew/brew (the installer refuses root).
 # The box user only exists once a box boots, so the first login shell hands
