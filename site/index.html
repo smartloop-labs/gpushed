@@ -399,11 +399,9 @@
   .plan.hot .price { background: linear-gradient(100deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .kicker::before { content: "// "; opacity: .55; }
 
-  /* ready to go: installed and tested, so you don't have to */
-  .ready { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 48px; align-items: center; }
-  .ready .sub { margin-bottom: 0; }
-  .ready .term pre { font-size: 13px; }
+  /* hero terminal: the box's login banner, in Osaka Jade */
   .oj-j { color: #509475; } .oj-m { color: #63b07a; } .oj-t { color: #2dd5b7; } .oj-s { color: #d7c995; } .oj-d { color: #53685b; }
+  .art { white-space: pre; }
 
   /* terminal types itself out */
   .term .ln { display: block; min-height: 1.65em; }
@@ -428,7 +426,6 @@
               mask-image: linear-gradient(to bottom, transparent 55%, #000 80%, transparent 100%);
     }
     .steps, .features { grid-template-columns: minmax(0, 1fr); }
-    .ready { grid-template-columns: minmax(0, 1fr); gap: 36px; }
     .billing, .faq { grid-template-columns: minmax(0, 1fr); }
     .stats { grid-template-columns: repeat(2, 1fr); }
     .stat:nth-child(3) { border-left: 0; }
@@ -446,6 +443,7 @@
     .lede { font-size: 18px; }
     .install { font-size: 13.5px; padding-left: 14px; }
     .term { font-size: 12.5px; }
+    .art { font-size: 9.5px; }
     .stat { padding: 16px; }
     .stat b { font-size: 24px; }
     .picker th, .picker td { padding: 12px; }
@@ -471,7 +469,6 @@ gtag('config', 'G-C7R95LE3BE');
     </a>
     <div class="nav-end">
       <ul>
-        <li><a href="#ready">Ready to go</a></li>
         <li><a href="#use-cases">Use cases</a></li>
         <li><a href="#how">How it works</a></li>
         <li><a href="#pricing">Pricing</a></li>
@@ -496,7 +493,7 @@ gtag('config', 'G-C7R95LE3BE');
         <span class="live" aria-hidden="true"></span>
       </span>
       <h1>Your NVIDIA GPU, <em>one box away</em>.</h1>
-      <p class="lede">No NVIDIA GPU on your laptop? <strong>Now you have one.</strong> Get a dedicated NVIDIA H100, A100, L4 or Tesla T4 for fine-tuning, inference and research, from your Mac or Linux machine. Ready in minutes, billed per second, deleted when you're done.</p>
+      <p class="lede">No NVIDIA GPU on your laptop? <strong>Now you have one.</strong> Get a dedicated NVIDIA H100, A100, L4 or Tesla T4 for fine-tuning, inference and research, from your Mac or Linux machine. Set up in minutes: we installed and tested it, so you don't have to.</p>
       <ul class="stack" aria-label="Preinstalled on every box">
         <li class="label">Preinstalled</li>
         <li>NVIDIA driver</li>
@@ -522,21 +519,20 @@ gtag('config', 'G-C7R95LE3BE');
       </div>
     </div>
 
-    <div class="term" role="img" aria-label="Terminal: gsh up creates an L4 box with CUDA ready; nvidia-smi shows the GPU">
+    <div class="term" role="img" aria-label="Terminal: gsh ssh logs in to an L4 box; the GPU Shed banner lists CUDA 12.6, Python 3.11, Node.js 24 and Rust, all ready">
       <div class="term-bar"><i></i><i></i><i></i></div>
-<pre><span class="t-cmd">gsh up</span>       <span class="t-dim"># gsh = gpushed</span>
-<span class="t-dim">🚀 Creating box b7k2… (l4, $0.54/h)</span>
-<span class="t-dim">   … pending</span>
-<span class="t-dim">   … running</span>
-<span class="t-g">✅ Running</span>
-<span class="t-dim">📦 Prebuilt image: CUDA 12.6, Python 3.11, Node, Rust</span>
-<span class="t-g">🎉 Your GPU box is ready.</span>
+<pre><span class="t-cmd">gsh ssh</span>      <span class="t-dim"># gsh = gpushed</span>
+<span class="art"><span class="oj-j">   ____ ____  _   _   </span><span class="oj-m"> ____  _   _ _____ ____  </span></span>
+<span class="art"><span class="oj-j">  / ___|  _ \| | | |  </span><span class="oj-m">/ ___|| | | | ____|  _ \ </span></span>
+<span class="art"><span class="oj-j"> | |  _| |_) | | | |  </span><span class="oj-m">\___ \| |_| |  _| | | | |</span></span>
+<span class="art"><span class="oj-j"> | |_| |  __/| |_| |  </span><span class="oj-m"> ___) |  _  | |___| |_| |</span></span>
+<span class="art"><span class="oj-j">  \____|_|    \___/   </span><span class="oj-m">|____/|_| |_|_____|____/ </span></span>
 
-<span class="t-cmd">gsh ssh</span>
-<span class="t-dim">boxuser@gp-b7k2:~$</span> nvidia-smi --query-gpu=name,memory.total --format=csv
-name, memory.total [MiB]
-<span class="t-a">NVIDIA L4, 23034 MiB</span>
-<span class="t-dim">boxuser@gp-b7k2:~$</span> python train.py<span class="t-g">▌</span></pre>
+  <span class="oj-t">GPU</span> <span class="oj-s">L4, 23034 MiB</span>
+  <span class="oj-d">CUDA 12.6 · Python 3.11 · Node.js 24 · Rust</span>
+
+<span class="oj-m">~</span> on <span class="oj-t">☁️  L4</span>
+<span class="oj-m">❯</span> python train.py<span class="t-g">▌</span></pre>
     </div>
   </div>
   </div>
@@ -549,31 +545,6 @@ name, memory.total [MiB]
       <div class="stat" role="listitem"><b>6</b><span>regions across US, Europe, Asia</span></div>
     </div>
   </div>
-
-  <section id="ready" class="band">
-    <div class="wrap ready">
-      <div>
-        <div class="kicker">Ready to go</div>
-        <h2>Set up in minutes. We installed and tested it, so you don't have to.</h2>
-        <p class="sub">Driver, CUDA, your languages and a good-looking terminal, already on every box. Just <code>gsh ssh</code>.</p>
-      </div>
-      <div class="term" role="img" aria-label="Terminal: first login on a gpushed box shows the GPU Shed banner, ready for work">
-        <div class="term-bar"><i></i><i></i><i></i></div>
-<pre><span class="t-cmd">gsh ssh</span>
-<span class="oj-j">   ____ ____  _   _   </span><span class="oj-m"> ____  _   _ _____ ____  </span>
-<span class="oj-j">  / ___|  _ \| | | |  </span><span class="oj-m">/ ___|| | | | ____|  _ \ </span>
-<span class="oj-j"> | |  _| |_) | | | |  </span><span class="oj-m">\___ \| |_| |  _| | | | |</span>
-<span class="oj-j"> | |_| |  __/| |_| |  </span><span class="oj-m"> ___) |  _  | |___| |_| |</span>
-<span class="oj-j">  \____|_|    \___/   </span><span class="oj-m">|____/|_| |_|_____|____/ </span>
-
-  <span class="oj-t">GPU</span> <span class="oj-s">L4, 23034 MiB</span>
-  <span class="oj-d">CUDA 12.6 · Python 3.11 · Node.js 24 · Rust · gpushed.dev</span>
-
-<span class="oj-m">~</span> on <span class="oj-t">☁️  L4</span>
-<span class="oj-m">❯</span> <span class="t-g">▌</span></pre>
-      </div>
-    </div>
-  </section>
 
   <section id="use-cases">
     <div class="wrap">
