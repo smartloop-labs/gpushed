@@ -253,15 +253,12 @@
   .req { margin-top: 14px; font-size: 14px; color: var(--ink-3); display: flex; align-items: center; gap: 8px; }
   .req svg { width: 14px; height: 14px; flex: none; }
 
-  /* centered hero: headline, one line, install, terminal */
-  .hero { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 64px; padding: 64px 0 112px; }
-  .hero-copy { display: flex; flex-direction: column; align-items: center; }
-  .hero h1 { font-size: clamp(40px, 7.4vw, 86px); line-height: 1.02; letter-spacing: -0.05em; margin: 26px 0 22px; }
-  .hero .lede { font-size: clamp(18px, 2vw, 22px); max-width: 40ch; margin: 0 0 36px; text-wrap: balance; }
-  .hero .install { width: min(100%, 520px); text-align: left; }
-  .hint { margin: 16px 0 0; font-size: 14px; color: var(--ink-3); }
+  /* hero: short copy on the left, the box's login on the right */
+  .hero h1 { margin: 20px 0 16px; }
+  .hero .lede { margin: 0 0 28px; }
+  .hero .lede strong { display: block; }
+  .hint { margin: 14px 0 0; font-size: 14px; color: var(--ink-3); }
   .hint code { color: var(--ink-2); }
-  .hero .term { width: min(100%, 680px); text-align: left; }
 
   /* terminal */
   .term {
@@ -377,11 +374,11 @@
   .wave-zone:not(.top)::before {
     content: ""; position: absolute; inset: -120px 0 0; z-index: -2; pointer-events: none;
     background:
-      radial-gradient(720px 420px at 50% 72%, var(--glow), transparent 70%),
+      radial-gradient(600px 380px at 74% 42%, var(--glow), transparent 70%),
       linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 44px 44px,
       linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 44px 44px;
-    -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 40%, transparent 85%);
-            mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 40%, transparent 85%);
+    -webkit-mask-image: radial-gradient(ellipse 85% 75% at 60% 40%, #000 40%, transparent 85%);
+            mask-image: radial-gradient(ellipse 85% 75% at 60% 40%, #000 40%, transparent 85%);
   }
   h1 em {
     background: linear-gradient(100deg, var(--accent) 10%, var(--accent-2) 90%);
@@ -502,7 +499,7 @@ gtag('config', 'G-C7R95LE3BE');
         <span class="live" aria-hidden="true"></span>
       </span>
       <h1>Your NVIDIA GPU,<br><em>one box away</em>.</h1>
-      <p class="lede"><strong>Set up in minutes.</strong><br>We installed and tested it, so you don't have to.</p>
+      <p class="lede"><strong>Set up in minutes.</strong>We installed and tested it, so you don't have to.</p>
       <div class="install">
         <span class="prompt">$</span>
         <code id="cmd1">curl -fsSL gpushed.dev/install.sh | bash</code>
