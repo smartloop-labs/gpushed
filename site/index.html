@@ -253,6 +253,16 @@
   .req { margin-top: 14px; font-size: 14px; color: var(--ink-3); display: flex; align-items: center; gap: 8px; }
   .req svg { width: 14px; height: 14px; flex: none; }
 
+  /* centered hero: headline, one line, install, terminal */
+  .hero { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 64px; padding: 64px 0 112px; }
+  .hero-copy { display: flex; flex-direction: column; align-items: center; }
+  .hero h1 { font-size: clamp(40px, 7.4vw, 86px); line-height: 1.02; letter-spacing: -0.05em; margin: 26px 0 22px; }
+  .hero .lede { font-size: clamp(18px, 2vw, 22px); max-width: 40ch; margin: 0 0 36px; text-wrap: balance; }
+  .hero .install { width: min(100%, 520px); text-align: left; }
+  .hint { margin: 16px 0 0; font-size: 14px; color: var(--ink-3); }
+  .hint code { color: var(--ink-2); }
+  .hero .term { width: min(100%, 680px); text-align: left; }
+
   /* terminal */
   .term {
     background: var(--term-bg); color: var(--term-ink); border-radius: var(--radius);
@@ -367,11 +377,11 @@
   .wave-zone:not(.top)::before {
     content: ""; position: absolute; inset: -120px 0 0; z-index: -2; pointer-events: none;
     background:
-      radial-gradient(600px 380px at 74% 42%, var(--glow), transparent 70%),
+      radial-gradient(720px 420px at 50% 72%, var(--glow), transparent 70%),
       linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 44px 44px,
       linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 44px 44px;
-    -webkit-mask-image: radial-gradient(ellipse 85% 75% at 60% 40%, #000 40%, transparent 85%);
-            mask-image: radial-gradient(ellipse 85% 75% at 60% 40%, #000 40%, transparent 85%);
+    -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 40%, transparent 85%);
+            mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 40%, transparent 85%);
   }
   h1 em {
     background: linear-gradient(100deg, var(--accent) 10%, var(--accent-2) 90%);
@@ -486,37 +496,19 @@ gtag('config', 'G-C7R95LE3BE');
   <div class="wave-zone">
   <canvas class="wave" aria-hidden="true"></canvas>
   <div class="wrap hero">
-    <div>
+    <div class="hero-copy">
       <span class="pill">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7 5 5-5 5M12 18h7"/></svg>
-        For macOS &amp; Linux
+        macOS &amp; Linux · from $0.54/h
         <span class="live" aria-hidden="true"></span>
       </span>
-      <h1>Your NVIDIA GPU, <em>one box away</em>.</h1>
-      <p class="lede">No NVIDIA GPU on your laptop? <strong>Now you have one.</strong> Get a dedicated NVIDIA H100, A100, L4 or Tesla T4 for fine-tuning, inference and research, from your Mac or Linux machine. Set up in minutes: we installed and tested it, so you don't have to.</p>
-      <ul class="stack" aria-label="Preinstalled on every box">
-        <li class="label">Preinstalled</li>
-        <li>NVIDIA driver</li>
-        <li>CUDA 12.6</li>
-        <li>Python 3.11</li>
-        <li>Node.js 24</li>
-        <li>Rust</li>
-        <li>Homebrew</li>
-        <li>git &amp; build tools</li>
-      </ul>
+      <h1>Your NVIDIA GPU,<br><em>one box away</em>.</h1>
+      <p class="lede"><strong>Set up in minutes.</strong><br>We installed and tested it, so you don't have to.</p>
       <div class="install">
         <span class="prompt">$</span>
         <code id="cmd1">curl -fsSL gpushed.dev/install.sh | bash</code>
         <button class="copy" data-copy="cmd1" type="button" aria-label="Copy install command" title="Copy"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button>
       </div>
-      <div class="req">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 7v4M8 4.8v.1" stroke-linecap="round"/></svg>
-        <span>Runs on macOS (Intel or Apple silicon) and Linux. No cloud account, Terraform or drivers to set up.</span>
-      </div>
-      <div class="req">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 4.5 6 8l-3.5 3.5M8 11.5h5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span>Then use <code>gsh</code> (gpu shed), short for <code>gpushed</code>: <code>gsh up</code>, <code>gsh ssh</code>, <code>gsh down</code>.</span>
-      </div>
+      <p class="hint">then <code>gsh up</code> · <code>gsh ssh</code> · <code>gsh down</code></p>
     </div>
 
     <div class="term" role="img" aria-label="Terminal: gsh ssh logs in to an L4 box; the GPU Shed banner lists CUDA 12.6, Python 3.11, Node.js 24 and Rust, all ready">
@@ -537,20 +529,11 @@ gtag('config', 'G-C7R95LE3BE');
   </div>
   </div>
 
-  <div class="wrap">
-    <div class="stats" role="list">
-      <div class="stat" role="listitem"><b>Minutes</b><span>from <code>gsh&nbsp;up</code> to SSH</span></div>
-      <div class="stat" role="listitem"><b>$0.54<small>/h</small></b><span>for a 24 GB L4 on Spot, per second</span></div>
-      <div class="stat" role="listitem"><b>16–80<small> GB</small></b><span>dedicated GPU memory</span></div>
-      <div class="stat" role="listitem"><b>6</b><span>regions across US, Europe, Asia</span></div>
-    </div>
-  </div>
-
   <section id="use-cases">
     <div class="wrap">
       <div class="kicker">Use cases</div>
       <h2>What people run on a gpushed box.</h2>
-      <p class="sub">Anything that needs CUDA and more VRAM than your laptop has. A few of the common ones, with the plan that fits each best:</p>
+      <p class="sub">Anything that needs CUDA and more VRAM than your laptop has.</p>
       <div class="uses">
 
         <article class="use">
@@ -559,7 +542,7 @@ gtag('config', 'G-C7R95LE3BE');
             <span class="fit">l4 · a100</span>
           </div>
           <h3>Fine-tune open LLMs</h3>
-          <p>LoRA and QLoRA on Llama, Mistral, Qwen or Gemma with PEFT, TRL or Unsloth. A 7B–8B model fits on an L4; reach for the A100 for 13B+ or longer contexts.</p>
+          <p>LoRA and QLoRA on Llama, Qwen or Gemma. A 7B–8B model fits on an L4.</p>
 <pre class="snip"><span class="t-dim">$</span> pip install torch peft trl bitsandbytes
 <span class="t-dim">$</span> python finetune.py</pre>
         </article>
@@ -570,7 +553,7 @@ gtag('config', 'G-C7R95LE3BE');
             <span class="fit">l4</span>
           </div>
           <h3>Serve and test models</h3>
-          <p>Stand up vLLM, TGI or Ollama behind an OpenAI-compatible API and test your model before you pick production hosting.</p>
+          <p>vLLM, TGI or Ollama behind an OpenAI-compatible API.</p>
 <pre class="snip"><span class="t-dim">$</span> pip install vllm
 <span class="t-dim">$</span> vllm serve Qwen/Qwen2.5-7B-Instruct</pre>
         </article>
@@ -581,7 +564,7 @@ gtag('config', 'G-C7R95LE3BE');
             <span class="fit">t4 · l4</span>
           </div>
           <h3>Generate images and video</h3>
-          <p>Run Stable Diffusion, SDXL, Flux or ComfyUI workflows with diffusers, train LoRAs on your own style, and batch-render without heating up your laptop.</p>
+          <p>Stable Diffusion, SDXL, Flux and ComfyUI, without cooking your laptop.</p>
 <pre class="snip"><span class="t-dim">$</span> pip install diffusers transformers
 <span class="t-dim">$</span> python sdxl.py</pre>
         </article>
@@ -592,7 +575,7 @@ gtag('config', 'G-C7R95LE3BE');
             <span class="fit">any plan</span>
           </div>
           <h3>Write CUDA and Triton kernels</h3>
-          <p>Apple silicon has no CUDA, so write, compile and run real kernels here with <code>nvcc</code> or Triton, on a real NVIDIA GPU.</p>
+          <p>Apple silicon has no CUDA. Here, <code>nvcc</code> and Triton just work.</p>
 <pre class="snip"><span class="t-dim">$</span> nvcc -O3 matmul.cu -o matmul
 <span class="t-dim">$</span> ./matmul</pre>
         </article>
@@ -603,7 +586,7 @@ gtag('config', 'G-C7R95LE3BE');
             <span class="fit">l4 · a100</span>
           </div>
           <h3>Reproduce papers and run evals</h3>
-          <p>Clone the repo, <code>pip install -r requirements.txt</code>, and rerun the experiments. Run lm-eval-harness or your own benchmarks on a clean, known machine.</p>
+          <p>Clone, install, rerun. Evals on a clean, known machine.</p>
 <pre class="snip"><span class="t-dim">$</span> git clone github.com/…/paper-code
 <span class="t-dim">$</span> lm_eval <span class="t-b">--model</span> hf <span class="t-b">--tasks</span> mmlu,gsm8k</pre>
         </article>
@@ -614,7 +597,7 @@ gtag('config', 'G-C7R95LE3BE');
             <span class="fit">any plan</span>
           </div>
           <h3>Jupyter and VS Code, remotely</h3>
-          <p>Keep your editor on your laptop and your tensors on the GPU. Forward a port for JupyterLab, or point VS Code Remote-SSH at the box.</p>
+          <p>Your editor on your laptop, your tensors on the GPU.</p>
 <pre class="snip"><span class="t-dim">$</span> ssh -i ~/.gpushed/state/box_ssh_key \
     -L 8888:localhost:8888 boxuser@&lt;ip&gt;
 <span class="t-g">→ open localhost:8888 on your laptop</span></pre>
@@ -627,22 +610,22 @@ gtag('config', 'G-C7R95LE3BE');
   <section id="how" class="band">
     <div class="wrap">
       <div class="kicker">How it works</div>
-      <h2>From sign-in to <code style="font-size:.9em">nvidia-smi</code> in minutes.</h2>
-      <p class="sub">No quota requests, waitlists or cloud consoles. gpushed provisions a fresh Ubuntu box with the NVIDIA driver and CUDA, and hands you SSH.</p>
+      <h2>Three commands to a GPU.</h2>
+      <p class="sub">No quotas, waitlists or cloud consoles.</p>
       <div class="steps">
         <div class="step">
           <h3>Set up</h3>
-          <p>Installs the <code>gpushed</code> command and signs you in by email. Fully managed, no cloud account setup required.</p>
+          <p>Install and sign in with your email. No cloud account.</p>
           <code>gsh init</code>
         </div>
         <div class="step">
           <h3>Add credit</h3>
-          <p>Prepay with Stripe, from $10. You can never be billed more than you put in.</p>
+          <p>Prepay from $10. Never billed more than you put in.</p>
           <code>gsh topup</code>
         </div>
         <div class="step">
           <h3>Get a GPU</h3>
-          <p>Pick a plan. Your box boots with CUDA, Python, Node.js, Rust and Homebrew preinstalled, so you SSH in and start.</p>
+          <p>Pick a plan, SSH in. Everything is already installed.</p>
           <code>gsh up</code>
         </div>
       </div>
@@ -653,7 +636,7 @@ gtag('config', 'G-C7R95LE3BE');
     <div class="wrap">
       <div class="kicker">Choosing a GPU</div>
       <h2>Which NVIDIA GPU fits your workload?</h2>
-      <p class="sub">VRAM is usually what decides it. When in doubt, start on the L4: it's the cheapest and you can switch any time.</p>
+      <p class="sub">VRAM decides. Not sure? Start on the L4.</p>
       <table class="picker">
         <thead><tr><th scope="col">Workload</th><th scope="col">Plan</th><th scope="col">Why</th></tr></thead>
         <tbody>
@@ -671,38 +654,23 @@ gtag('config', 'G-C7R95LE3BE');
   <section class="band">
     <div class="wrap">
       <div class="kicker">Built for research</div>
-      <h2>A GPU that's yours, only while you need it.</h2>
-      <p class="sub">Spin one up for an experiment, pause it overnight, delete it when the paper's done.</p>
+      <h2>Yours only while you need it.</h2>
+      <p class="sub">Spin one up, pause it overnight, delete it when you're done.</p>
       <div class="features">
         <div class="feature">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 6V3m5 3V3m5 3V3M7 21v-3m5 3v-3m5 3v-3"/></svg>
           <h3>A whole GPU, not a slice</h3>
-          <p>A dedicated NVIDIA A100, L4 or Tesla T4 with root on a clean Ubuntu 22.04 VM. Install whatever stack your research needs.</p>
-        </div>
-        <div class="feature">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
-          <h3>CUDA and your tools, ready</h3>
-          <p>Boots from a prebuilt image with the NVIDIA driver, CUDA 12.6, Python 3.11, Node.js, Rust and Homebrew already installed. Ready in minutes.</p>
+          <p>Dedicated, with root on a clean Ubuntu 22.04 box.</p>
         </div>
         <div class="feature">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          <h3>Billed per second</h3>
-          <p>Pay for exactly the time your box exists. Stop it to pause compute and keep your disk for about $0.03 an hour.</p>
-        </div>
-        <div class="feature">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.4 3.4 8.3 8 9 4.6-.7 8-4.6 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
-          <h3>No surprise bills</h3>
-          <p>Credit is prepaid. We email you when it runs low and pause your box before it runs out.</p>
-        </div>
-        <div class="feature">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M2 20h20"/></svg>
-          <h3>Native on macOS and Linux</h3>
-          <p>A small command-line client on the tools your machine already has: no containers, VMs or SDKs.</p>
+          <h3>Billed per second, prepaid</h3>
+          <p>Pause it and pay only for the disk. No surprise bills.</p>
         </div>
         <div class="feature">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
           <h3>Private by default</h3>
-          <p>Your SSH key is generated on your machine and never leaves it; git on the box borrows your own keys through agent forwarding. Only SSH is open, and boxes can't see each other.</p>
+          <p>Your SSH key never leaves your machine. Only SSH is open.</p>
         </div>
       </div>
     </div>
@@ -711,9 +679,8 @@ gtag('config', 'G-C7R95LE3BE');
   <section id="pricing">
     <div class="wrap">
       <div class="kicker">Pricing</div>
-      <h2>Simple hourly GPU prices, charged by the second.</h2>
-      <p class="sub">Each price includes the machine, a 100 GB SSD and a public IP. Paid from your smartloop credits: your plan’s monthly credits first, then any you add (from $10). US prices shown; Europe and Asia cost a little more.</p>
-      <p class="sub">Boxes are <strong>Spot</strong> by default: much cheaper, but Google may take the GPU back at any time. Your box is then stopped with its disk kept, and <code>gsh start</code> resumes it. For work that mustn't be interrupted, pick on-demand.</p>
+      <h2>Pay by the second.</h2>
+      <p class="sub">Machine, 100 GB SSD and IP included. <strong>Spot</strong> by default: cheaper, but Google can take it back, so pick on-demand for work that can't stop.</p>
       <div class="plans">
         <div class="plan hot">
           <div class="tag">Default · best value</div>
