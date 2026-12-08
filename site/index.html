@@ -399,18 +399,9 @@
   .plan.hot .price { background: linear-gradient(100deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .kicker::before { content: "// "; opacity: .55; }
 
-  /* ready to go: what's already installed and tested on every box */
-  .ready { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 48px; align-items: start; }
-  .done { display: grid; gap: 22px; margin: 0; }
-  .done h3 { margin: 0 0 8px; font: 600 12px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
-  .done ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-  .done li { position: relative; padding-left: 26px; color: var(--ink-2); font-size: 15.5px; }
-  .done li::before {
-    content: ""; position: absolute; left: 0; top: .32em; width: 16px; height: 16px; border-radius: 50%;
-    background: var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2363b07a' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-9'/%3E%3C/svg%3E") center / 11px no-repeat;
-  }
-  .done li b { color: var(--ink); font-weight: 600; }
-  .ready-note { margin: 26px 0 0; color: var(--ink-2); font-size: 15px; }
+  /* ready to go: installed and tested, so you don't have to */
+  .ready { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 48px; align-items: center; }
+  .ready .sub { margin-bottom: 0; }
   .ready .term pre { font-size: 13px; }
   .oj-j { color: #509475; } .oj-m { color: #63b07a; } .oj-t { color: #2dd5b7; } .oj-s { color: #d7c995; } .oj-d { color: #53685b; }
 
@@ -560,45 +551,14 @@ name, memory.total [MiB]
   </div>
 
   <section id="ready" class="band">
-    <div class="wrap">
-      <div class="kicker">Ready to go</div>
-      <h2>Set up in minutes. We installed and tested it, so you don't have to.</h2>
-      <p class="sub">No evening lost to driver versions, CUDA paths and dotfiles. We picked the stack, baked it into one image and tried it on real GPUs before it ships. Every box boots from that image, so <code>gsh ssh</code> drops you into a machine that already works, and already looks good.</p>
-      <div class="ready">
-        <div class="done">
-          <div>
-            <h3>GPU</h3>
-            <ul>
-              <li><b>NVIDIA driver</b> matched to the GPU, <code>nvidia-smi</code> just works</li>
-              <li><b>CUDA 12.6</b> with <code>nvcc</code> on PATH and <code>CUDA_HOME</code> set, in every shell</li>
-            </ul>
-          </div>
-          <div>
-            <h3>Languages</h3>
-            <ul>
-              <li><b>Python 3.11</b> with <code>pip</code> and <code>uv</code></li>
-              <li><b>Node.js 24</b> LTS with npm</li>
-              <li><b>Rust</b> stable with <code>rustup</code> and <code>cargo</code></li>
-            </ul>
-          </div>
-          <div>
-            <h3>Tools</h3>
-            <ul>
-              <li><b>Homebrew</b>, <code>git</code>, <code>cmake</code>, <code>clang</code>, build-essential</li>
-              <li><code>tmux</code>, <code>htop</code>, <code>jq</code>, and root for anything else</li>
-            </ul>
-          </div>
-          <div>
-            <h3>Terminal</h3>
-            <ul>
-              <li><b>Starship prompt</b> in Osaka Jade, with your GPU and git branch</li>
-              <li><b>Your git keys</b> forwarded over SSH, GitHub already trusted</li>
-              <li><b>Kitty, Ghostty and friends</b> recognized out of the box</li>
-            </ul>
-          </div>
-        </div>
-        <div class="term" role="img" aria-label="Terminal: first login on a gpushed box shows the GPU Shed banner, then nvcc, python, node and cargo all report their versions">
-          <div class="term-bar"><i></i><i></i><i></i></div>
+    <div class="wrap ready">
+      <div>
+        <div class="kicker">Ready to go</div>
+        <h2>Set up in minutes. We installed and tested it, so you don't have to.</h2>
+        <p class="sub">Driver, CUDA, your languages and a good-looking terminal, already on every box. Just <code>gsh ssh</code>.</p>
+      </div>
+      <div class="term" role="img" aria-label="Terminal: first login on a gpushed box shows the GPU Shed banner, ready for work">
+        <div class="term-bar"><i></i><i></i><i></i></div>
 <pre><span class="t-cmd">gsh ssh</span>
 <span class="oj-j">   ____ ____  _   _   </span><span class="oj-m"> ____  _   _ _____ ____  </span>
 <span class="oj-j">  / ___|  _ \| | | |  </span><span class="oj-m">/ ___|| | | | ____|  _ \ </span>
@@ -610,16 +570,8 @@ name, memory.total [MiB]
   <span class="oj-d">CUDA 12.6 · Python 3.11 · Node.js 24 · Rust · gpushed.dev</span>
 
 <span class="oj-m">~</span> on <span class="oj-t">☁️  L4</span>
-<span class="oj-m">❯</span> which nvcc python node cargo brew
-<span class="t-dim">/usr/local/cuda/bin/nvcc</span>
-<span class="t-dim">/usr/bin/python</span>
-<span class="t-dim">/usr/bin/node</span>
-<span class="t-dim">/usr/local/bin/cargo</span>
-<span class="t-dim">/home/linuxbrew/.linuxbrew/bin/brew</span>
 <span class="oj-m">❯</span> <span class="t-g">▌</span></pre>
-        </div>
       </div>
-      <p class="ready-note">Want your own setup? Bring your <code>~/.config/starship.toml</code>, <code>apt</code> or <code>brew install</code> anything: it's your box.</p>
     </div>
   </section>
 
