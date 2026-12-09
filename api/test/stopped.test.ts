@@ -65,12 +65,27 @@ describe("STOPPED_MAX_HOURS", () => {
     expect(deletesAt(env, box({ status: "running", stopped_at: null }))).toBeNull();
   });
 
+  it("gives a failed box with a VM a deletion time from when it failed, and one without a VM none", () => {
+    const env = { STOPPED_MAX_HOURS: "6" } as Env;
+    expect(deletesAt(env, box({ status: "failed", stopped_at: NOW - 3600, updated_at: NOW }))).toBe(NOW + 6 * 3600);
+    expect(deletesAt(env, box({ status: "failed", zone: null, stopped_at: null }))).toBeNull();
+  });
+
   it("selects boxes stopped longer than the limit and dispatches their deletion", async () => {
     vi.spyOn(console, "log").mockImplementation(() => {});
     const { env, runs } = fakeEnv([{ ...box(), email: "a@example.com" }], { STOPPED_MAX_HOURS: "6" });
     await deleteLongStopped(env, NOW);
     expect(runs[0].sql).toMatch(/b\.status = 'stopped'/);
     expect(runs[0].args).toEqual([NOW - 6 * 3600]);
+    expect(runs.some((r) => /UPDATE boxes/.test(r.sql) && r.args.includes("destroying"))).toBe(true);
+  });
+
+  it("also selects failed boxes holding a VM and dispatches their deletion", async () => {
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    const failed = { ...box({ status: "failed", error: "could not start the box" }), email: "a@example.com" };
+    const { env, runs } = fakeEnv([failed], { STOPPED_MAX_HOURS: "6" });
+    await deleteLongStopped(env, NOW);
+    expect(runs[0].sql).toMatch(/b\.status = 'failed' AND b\.zone IS NOT NULL AND b\.updated_at <= \?1/);
     expect(runs.some((r) => /UPDATE boxes/.test(r.sql) && r.args.includes("destroying"))).toBe(true);
   });
 });
