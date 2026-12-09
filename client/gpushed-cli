@@ -564,7 +564,10 @@ case "$cmd" in
     ;;
 
   ssh)
-    wake_box create
+    # Create a box only for a person at a terminal. A script or agent polling
+    # with `gpushed ssh <cmd>` (output piped, input redirected) would otherwise
+    # make a new box, billed, every time the last one is deleted.
+    if [ -t 0 ] && [ -t 1 ]; then wake_box create; else wake_box; fi
     # Forward this computer's SSH agent, so `git pull`/`git clone` over SSH on
     # the box use your own keys (they never leave this computer). The agent
     # needs a key loaded; ssh-add -l exits 1 for none, 2 for no agent at all.
