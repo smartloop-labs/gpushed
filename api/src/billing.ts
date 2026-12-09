@@ -78,10 +78,12 @@ export function stoppedMaxHours(env: Env): number {
   return h > 0 ? h : 24;
 }
 
-// When a stopped box will be deleted for having been stopped too long, or null.
-export function deletesAt(env: Env, box: Pick<Box, "status" | "stopped_at">): number | null {
-  if (box.status !== "stopped" || box.stopped_at == null) return null;
-  return box.stopped_at + Math.round(stoppedMaxHours(env) * 3600);
+// When a box will be deleted for having been left too long, or null: a stopped
+// box STOPPED_MAX_HOURS after it stopped, and a failed one that holds a VM (it
+// has a zone) that long after it failed.
+export function deletesAt(env: Env, box: Pick<Box, "status" | "stopped_at" | "zone" | "updated_at">): number | null {
+  const since = box.status === "stopped" ? box.stopped_at : box.status === "failed" && box.zone != null ? box.updated_at : null;
+  return since == null ? null : since + Math.round(stoppedMaxHours(env) * 3600);
 }
 
 // What stop emails end with: how long the stopped box's disk is kept.
@@ -338,8 +340,8 @@ export async function runMetering(env: Env, now: number): Promise<void> {
           ],
         });
       } else if (box.status === "failed" && box.exhausted_at != null && box.exhausted_at <= now - graceSec) {
-        // Stuck in failed with no money for STOPPED_MAX_HOURS. (A stopped box
-        // is deleted by deleteLongStopped, funded or not.)
+        // Stuck in failed with no money for STOPPED_MAX_HOURS. (A stopped box,
+        // or a failed one with a VM, is deleted by deleteLongStopped, funded or not.)
         const destroying = await updateBox(env, box, { status: "destroying" }, now);
         await dispatchOrRevert(env, destroying, "down", box.status, now);
       }
@@ -361,24 +363,33 @@ export async function runMetering(env: Env, now: number): Promise<void> {
 }
 
 // Delete every box that has been stopped for STOPPED_MAX_HOURS, funded or not
-// (unlimited accounts too): a stopped box still holds a disk and an IP.
+// (unlimited accounts too): a stopped box still holds a disk and an IP. So does
+// a failed box with a VM (one that could not start again for want of GPUs,
+// say), which nothing else deletes while its owner has money: it goes the same
+// number of hours after it failed (updated_at, as nothing touches it since).
 export async function deleteLongStopped(env: Env, now: number): Promise<void> {
   const max = stoppedMaxHours(env);
   const { results: old } = await env.DB.prepare(
     `SELECT b.*, u.email AS email FROM boxes b JOIN users u ON u.id = b.user_id
-       WHERE b.status = 'stopped' AND b.stopped_at IS NOT NULL AND b.stopped_at <= ?1`,
+       WHERE (b.status = 'stopped' AND b.stopped_at IS NOT NULL AND b.stopped_at <= ?1)
+          OR (b.status = 'failed' AND b.zone IS NOT NULL AND b.updated_at <= ?1)`,
   )
     .bind(now - Math.round(max * 3600))
     .all<Box & { email: string }>();
   for (const box of old) {
     try {
+      const failed = box.status === "failed";
       const destroying = await updateBox(env, box, { status: "destroying" }, now);
-      if (!(await dispatchOrRevert(env, destroying, "down", "stopped", now))) continue;
+      if (!(await dispatchOrRevert(env, destroying, "down", box.status, now))) continue;
       await sendEmail(env, box.email, {
-        subject: "gpushed: your stopped GPU box was deleted",
-        heading: "Your stopped GPU box was deleted",
+        subject: `gpushed: your ${failed ? "failed" : "stopped"} GPU box was deleted`,
+        heading: `Your ${failed ? "failed" : "stopped"} GPU box was deleted`,
         blocks: [
-          { p: `Your box \`${box.id}\` had been stopped for ${max} hours, so it has been deleted with its disk.` },
+          {
+            p: failed
+              ? `Your box \`${box.id}\` failed ${max} hours ago${box.error ? ` (${box.error})` : ""} and was not started or deleted since, so it has been deleted with its disk.`
+              : `Your box \`${box.id}\` had been stopped for ${max} hours, so it has been deleted with its disk.`,
+          },
           { p: "Start a new one any time:" },
           { cmds: [["gpushed up"]] },
         ],

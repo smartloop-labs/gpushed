@@ -553,7 +553,7 @@ case "$cmd" in
     if [ "$API_STATUS" = 404 ]; then
       say "No box. Create one with: gpushed up"
     else
-      jq -r '.box | "📦 Box \(.id)\n   Plan:    \(.plan)  ($\(.hourly_usd)/h running, $\(.stopped_hourly_usd)/h stopped)\n   Status:  \(.status)\n   Region:  \(.region_name) (\(.zone // .region))\n   IP:      \(.ip // "-")" + (if .error then "\n   Error:   \(.error)" else "" end) + (if .deletes_at then "\n   Deleted: in \(((.deletes_at - now) / 3600 | if . < 0 then 0 else . end * 10 | round) / 10)h unless started again" else "" end)' <<<"$b"
+      jq -r '.box | "📦 Box \(.id)\n   Plan:    \(.plan)  ($\(.hourly_usd)/h running, $\(.stopped_hourly_usd)/h stopped)\n   Status:  \(.status)\n   Region:  \(.region_name) (\(.zone // .region))\n   IP:      \(.ip // "-")" + (if .error then "\n   Error:   \(.error)" else "" end) + (if .deletes_at then "\n   Deleted: in \(((.deletes_at - now) / 3600 | if . < 0 then 0 else . end * 10 | round) / 10)h" + (if .status == "failed" then " (run gpushed down to delete it now)" else " unless started again" end) else "" end)' <<<"$b"
       if [ "$(jq -r .account.unlimited <<<"$b")" = true ]; then
         say "⭐ GPU time: unlimited (Partner)"
       else
