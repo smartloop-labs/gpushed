@@ -92,7 +92,7 @@ cleanup() {
   rm -rf "$work"
 }
 
-echo "… installing (driver, CUDA, Python, Node, Rust, Homebrew; usually 15-25 minutes)"
+echo "… installing (driver, CUDA, Python, Node, Rust, Homebrew, Jupyter, Playwright; usually 15-25 minutes)"
 # The VM reports on its serial console, which is only readable while it runs
 # (stopping clears it), so watch for the result marker, then stop it here.
 start=$SECONDS
@@ -123,7 +123,7 @@ echo "… saving image $NAME"
   --family "$FAMILY" \
   --guest-os-features UEFI_COMPATIBLE,GVNIC,VIRTIO_SCSI_MULTIQUEUE \
   --labels gpushed=image \
-  --description "gpushed box image: Ubuntu 22.04, NVIDIA driver 535, CUDA 12.6, Python 3.11, Node.js 24, Rust, Homebrew, clang. Built from $REV." >/dev/null
+  --description "gpushed box image: Ubuntu 22.04, NVIDIA driver 535, CUDA 12.6, Python 3.11, Node.js 24, Rust, Homebrew, clang, Jupyter, Playwright + Chromium. Built from $REV." >/dev/null
 
 # Keep the newest $KEEP images; boxes already created from older ones are unaffected.
 "${GC[@]}" compute images list --no-standard-images --filter="family=$FAMILY" \

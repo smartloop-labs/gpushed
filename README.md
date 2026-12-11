@@ -151,7 +151,7 @@ in `gpushed status`; it changes after a stop/start).
   (`CUDA_HOME=/usr/local/cuda`, `nvcc` on PATH in every shell, `gpushed ssh <cmd>` included)
 - The everyday toolchain, preinstalled: Python 3.11 (`python`, `pip`, `uv`;
   the system `python3` stays 3.10), Node.js 24 LTS with npm, Rust stable
-  (`rustup`, `cargo`), Homebrew (`brew`), and `build-essential`, `git`, `cmake`, `clang` with
+  (`rustup`, `cargo`), Homebrew (`brew`), Jupyter Notebook, Playwright with headless Chromium (Python and Node, for HTML-to-PDF and browser scripts), and `build-essential`, `git`, `cmake`, `clang` with
   `libclang-dev` (for Rust bindgen), `libfontconfig1-dev`, `tmux`, `htop` and `jq`. You have root
   to add anything else (run `sudo apt-get update` first: the image ships
   without apt's package lists)
