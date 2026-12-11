@@ -205,6 +205,21 @@ echo "Installing Node.js 24 LTS..."
 curl -fsSL https://deb.nodesource.com/setup_24.x | bash -
 apt_install nodejs
 
+# Jupyter Notebook, and Playwright with headless Chromium (Python and Node) for
+# HTML-to-PDF and browser scripts. Chromium lives in /opt/ms-playwright for
+# every user, with the system libraries it needs; NODE_PATH lets a plain
+# `node` script require the global playwright without an npm install.
+echo "Installing Jupyter and Playwright..."
+python -m pip install --no-cache-dir notebook playwright
+npm install -g playwright
+export PLAYWRIGHT_BROWSERS_PATH=/opt/ms-playwright
+python -m playwright install --with-deps chromium
+node "$(npm root -g)/playwright/cli.js" install chromium
+chmod -R a+rwX /opt/ms-playwright
+grep -q '^PLAYWRIGHT_BROWSERS_PATH=' /etc/environment || echo 'PLAYWRIGHT_BROWSERS_PATH=/opt/ms-playwright' >> /etc/environment
+grep -q '^NODE_PATH=' /etc/environment || echo "NODE_PATH=$(npm root -g)" >> /etc/environment
+npm cache clean --force >/dev/null 2>&1 || true
+
 # Rust (rustup, stable) for every user: toolchains in /opt/rust, each user's
 # crates and `cargo install` binaries in their own ~/.cargo.
 echo "Installing Rust..."
