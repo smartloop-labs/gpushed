@@ -476,6 +476,7 @@ gtag('config', 'G-C7R95LE3BE');
     </a>
     <div class="nav-end">
       <ul>
+        <li><a href="#features">Features</a></li>
         <li><a href="#use-cases">Use cases</a></li>
         <li><a href="#how">How it works</a></li>
         <li><a href="#pricing">Pricing</a></li>
@@ -526,7 +527,47 @@ gtag('config', 'G-C7R95LE3BE');
   </div>
   </div>
 
-  <section id="use-cases">
+  <section id="features">
+    <div class="wrap">
+      <div class="kicker">Key features</div>
+      <h2>A GPU box, without the cloud homework.</h2>
+      <p class="sub">Everything you need, nothing to set up.</p>
+      <div class="features">
+        <div class="feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 6V3m5 3V3m5 3V3M7 21v-3m5 3v-3m5 3v-3"/></svg>
+          <h3>A whole NVIDIA GPU</h3>
+          <p>T4, L4, A100 or H100, all yours, with root. Not a shared slice.</p>
+        </div>
+        <div class="feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+          <h3>Ready in a minute or two</h3>
+          <p>CUDA 12.6, Python, Node.js, Rust, Jupyter and Playwright are already installed.</p>
+        </div>
+        <div class="feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>
+          <h3>Three commands</h3>
+          <p><code>gsh up</code>, <code>gsh ssh</code>, <code>gsh down</code>. No cloud account or console.</p>
+        </div>
+        <div class="feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <h3>Pay per second, prepaid</h3>
+          <p>From $0.54/hour. Never billed more than the credit you added.</p>
+        </div>
+        <div class="feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+          <h3>Pause, keep your files</h3>
+          <p>Stop it overnight for about $0.03/hour. An idle box stops itself.</p>
+        </div>
+        <div class="feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          <h3>Private by default</h3>
+          <p>Only SSH is open. Your keys stay on your laptop.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="use-cases" class="band">
     <div class="wrap">
       <div class="kicker">Use cases</div>
       <h2>What people run on a gpushed box.</h2>
@@ -604,7 +645,7 @@ gtag('config', 'G-C7R95LE3BE');
     </div>
   </section>
 
-  <section id="how" class="band">
+  <section id="how">
     <div class="wrap">
       <div class="kicker">How it works</div>
       <h2>Three commands to a GPU.</h2>
@@ -629,7 +670,7 @@ gtag('config', 'G-C7R95LE3BE');
     </div>
   </section>
 
-  <section id="choose">
+  <section id="choose" class="band">
     <div class="wrap">
       <div class="kicker">Choosing a GPU</div>
       <h2>Which NVIDIA GPU fits your workload?</h2>
@@ -645,31 +686,6 @@ gtag('config', 'G-C7R95LE3BE');
           <tr><td>30B–70B models, full fine-tuning, fastest training</td><td><code>h100</code></td><td>80 GB of HBM3, FP8, and several times the A100's throughput.</td></tr>
         </tbody>
       </table>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="wrap">
-      <div class="kicker">Built for research</div>
-      <h2>Yours only while you need it.</h2>
-      <p class="sub">Spin one up, pause it overnight, delete it when you're done.</p>
-      <div class="features">
-        <div class="feature">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 6V3m5 3V3m5 3V3M7 21v-3m5 3v-3m5 3v-3"/></svg>
-          <h3>A whole GPU, not a slice</h3>
-          <p>Dedicated, with root on a clean Ubuntu 22.04 box.</p>
-        </div>
-        <div class="feature">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          <h3>Billed per second, prepaid</h3>
-          <p>Pause it and pay only for the disk. No surprise bills.</p>
-        </div>
-        <div class="feature">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-          <h3>Private by default</h3>
-          <p>Your SSH key never leaves your machine. Only SSH is open.</p>
-        </div>
-      </div>
     </div>
   </section>
 
